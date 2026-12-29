@@ -1,7 +1,7 @@
 """optimum_design.py, but driven by models trained on your PIPESIM results.
 
 Needs in the same folder: optimum_design.py, pipeline_optimizer_v2.py, pipesim_dataset.csv
-    python optimum_design_pipesim.py                       original limits
+    python optimum_design_pipesim.py ,for original limits(used this one for the simulator app)
     python optimum_design_pipesim.py --t_min 0 --v_min 0   without arrival temperature and velocity limits
 Outputs go to out_pipesim (or --out).
 """
