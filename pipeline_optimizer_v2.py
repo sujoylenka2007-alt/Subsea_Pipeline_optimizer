@@ -2,8 +2,7 @@
 
 
 """
-pipeline_optimizer_v2.py
-------------------------
+pipeline_optimizer_v2.py:-
 Your physics engine (unchanged equations) plus four changes that were measured to help:
   1. simulate() also returns dP_fric and dP_grav (friction and gravity parts of the pressure drop).
   2. add_features(): 9 raw inputs + engineered physics features (the 8 weak inputs are gone).
