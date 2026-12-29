@@ -6,6 +6,7 @@ import pandas as pd
 import streamlit as st
 from sklearn.ensemble import HistGradientBoostingClassifier as Classifier
 from sklearn.ensemble import HistGradientBoostingRegressor as Regressor
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 INPUTS = ["Q", "GOR", "WC", "API", "P_arr", "riser_H", "dz"]
 NAMES = {"Q": "Liquid rate", "GOR": "Gas-oil ratio", "WC": "Water cut", "API": "API gravity",
