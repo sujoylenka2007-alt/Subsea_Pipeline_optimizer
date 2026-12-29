@@ -97,7 +97,7 @@ def solve_parallel(sc, chunk=200):
         return pd.concat(pool.map(solve, parts), ignore_index=True)
 
 
-# ------------------------------------------------------------------ datasets
+# datasets
 def one_at_a_time():
     """30 flow rates; each input moved alone, others at BASE."""
     rows = []
@@ -121,7 +121,7 @@ def combined(n=20000, seed=11):
     return solve_parallel(sc)
 
 
-# ------------------------------------------------------------------ ML optimizer
+# ML optimizer
 def long_features(sc):
     nd = len(DIAMS)
     f = pd.DataFrame({k: np.repeat(sc[k].to_numpy(float), nd) for k in INPUTS})
@@ -161,7 +161,7 @@ def train(df):
     return m
 
 
-# ------------------------------------------------------------------ charts
+# charts
 def charts(oat):
     import matplotlib; matplotlib.use("Agg")
     import matplotlib.pyplot as plt
