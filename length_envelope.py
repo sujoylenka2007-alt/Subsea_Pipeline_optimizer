@@ -5,8 +5,7 @@
 
 
 """
-length_envelope.py
-------------------
+length_envelope.py:-
 Answers: for a given diameter and seabed shape, how long can the pipeline be?
 
 Run it in the SAME notebook session, after run_pipeline_v2.py has been executed, with:
@@ -73,7 +72,7 @@ for L in (10, 20, 30, 40, 50, 60, 70, 80, 90, 100):
     works = [D for D in DIAMS if maps[(MAP_SHAPE, D)][j] == "OK"]
     print(f"  {L:>3d} km: {works if works else 'none of ' + str(DIAMS)}")
 
-# ---------------------------------------------------------------- chart 6
+# chart 6
 fig, axes = plt.subplots(1, 2, figsize=(15, 5), dpi=150)
 
 ax = axes[0]
