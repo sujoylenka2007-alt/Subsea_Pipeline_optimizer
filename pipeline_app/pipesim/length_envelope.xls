@@ -1,0 +1,17 @@
+seabed,D_in,L_min_km_ML,L_max_km_ML,ends_with_ML,L_max_km_sim,ends_with_sim,contiguous_window
+flat seabed,8,2.0,24.0,backpressure,32.0,backpressure,True
+flat seabed,10,2.0,44.0,arrival T,53.0,arrival T,True
+flat seabed,12,,,never feasible (low velocity at 2 km),20.0,low velocity,True
+flat seabed,14,,,never feasible (low velocity at 2 km),,never feasible (low velocity at 2 km),True
+gentle,8,2.0,24.0,backpressure,27.0,backpressure,True
+gentle,10,2.0,44.0,arrival T,53.0,arrival T,True
+gentle,12,,,never feasible (low velocity at 2 km),19.0,low velocity,True
+gentle,14,,,never feasible (low velocity at 2 km),,never feasible (low velocity at 2 km),True
+rolling,8,2.0,19.0,backpressure,22.0,backpressure,True
+rolling,10,2.0,44.0,arrival T,53.0,arrival T,True
+rolling,12,,,never feasible (low velocity at 2 km),10.0,low velocity,True
+rolling,14,,,never feasible (low velocity at 2 km),,never feasible (low velocity at 2 km),True
+steep,8,2.0,13.0,backpressure,15.0,backpressure,True
+steep,10,2.0,42.0,backpressure,39.0,backpressure,True
+steep,12,,,never feasible (low velocity at 2 km),,never feasible (low velocity at 2 km),True
+steep,14,,,never feasible (low velocity at 2 km),,never feasible (low velocity at 2 km),True
