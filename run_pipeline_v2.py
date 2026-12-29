@@ -25,14 +25,14 @@ import pipeline_optimizer_v2 as po
 OUT = "out"
 os.makedirs(OUT, exist_ok=True)
 
-# ------------------------------------------------------------------ settings you may want to edit
+# settings you may want to edit
 BASE = dict(GOR=500, WC=0.35, API=30, gas_sg=0.72, U=4.0, T_sea=4.0, T_in=85.0, P_arr=20.0, riser_H=900.0)
 LIM = dict(P_max=120.0, T_arr_min=25.0, ero_max=1.0, v_min=1.0)     # constraints (assumptions: edit!)
 P_MARGIN = 0.0        # bar added to predicted backpressure before checking the limit (e.g. 5.0 = conservative)
 D_LIST = [6, 8, 10, 12, 14, 16, 20, 24]
 def cost_MM(D, L_km): return (1.0 + 0.12 * D) * L_km                # placeholder CAPEX proxy, MMUSD
 
-# ------------------------------------------------------------------ 1. dataset
+#1. dataset
 USE_PIPESIM = os.path.exists("pipesim_dataset.csv")
 if USE_PIPESIM:                                       # made by pipesim_batch.py merge -> train on PIPESIM results
     df = pd.read_csv("pipesim_dataset.csv"); n_req = len(df)
@@ -61,7 +61,7 @@ def predict_bp(models, d):
     return po.predict_backpressure(models, d)[0]
 
 
-# ------------------------------------------------------------------ 2. train surrogate
+#2. train surrogate
 TARGETS = {"ero_ratio": "log", "v_min": "log"}
 if USE_PIPESIM:
     TARGETS["T_arr"] = "raw"
@@ -115,7 +115,7 @@ imp = pd.Series(imp).sort_values(ascending=False)
 imp.to_csv(f"{OUT}/backpressure_feature_importance.csv", header=["MAE_increase_bar_when_shuffled"])
 print("top drivers (bar of extra error when shuffled):", imp.head(8).round(2).to_dict())
 
-# ------------------------------------------------------------------ 3. optimizer helpers
+#3. optimizer helpers
 def rows(route, D, Q):
     """Build design rows. route = dict(L_km, dz, n, A) ; D, Q arrays (broadcast)."""
     D, Q = np.broadcast_arrays(np.atleast_1d(np.asarray(D, float)), np.atleast_1d(np.asarray(Q, float)))
@@ -154,7 +154,7 @@ def binding(r):
         out.append("+".join(f) if f else "OK")
     return out
 
-# ------------------------------------------------------------------ 4. Case A: size optimization on a fixed route
+#4. Case A: size optimization on a fixed route
 Q_TARGET = 25000
 ROUTE_A = dict(L_km=40, dz=100, n=2, A=40)
 p, z = rows(ROUTE_A, D_LIST, Q_TARGET)
@@ -165,7 +165,7 @@ caseA = pd.DataFrame({"D_in": D_LIST, "P_in_ML": rs["P_in"], "P_in_sim": rp["P_i
 caseA.to_csv(f"{OUT}/caseA_size_optimization.csv", index=False)
 print("\nCASE A  (L=40 km, Q=25000 stb/d)\n", caseA.round(2).to_string(index=False))
 
-# ------------------------------------------------------------------ 5. Case B: route/length x size, plus operating window
+#5. Case B: route/length x size, plus operating window
 ROUTES = {"R1 20km steep": dict(L_km=20, dz=350, n=6, A=100),
           "R2 35km rolling": dict(L_km=35, dz=150, n=3, A=60),
           "R3 50km gentle": dict(L_km=50, dz=0, n=1, A=30),
@@ -195,7 +195,7 @@ print("cheapest feasible at Q=25000:\n", best_cost[["route", "D_in", "cost_MM", 
 best_rate = caseB.dropna(subset=["Q_max_feasible"]).sort_values("Q_max_feasible", ascending=False).head(5)
 print("highest Q_max:\n", best_rate[["route", "D_in", "cost_MM", "Q_min_feasible", "Q_max_feasible"]].round(0).to_string(index=False))
 
-# ------------------------------------------------------------------ 6. charts (palette: blue, orange, aqua, yellow; direct labels)
+#6. charts (palette: blue, orange, aqua, yellow; direct labels)
 C = ["#257de0", "#f47230", "#00b894", "#f2a600"]
 INK, MUTE, GRID = "#191919", "#666666", "#e6e6e6"
 def style(ax):
