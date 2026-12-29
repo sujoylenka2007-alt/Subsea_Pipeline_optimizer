@@ -5,8 +5,7 @@
 
 
 """
-design_map.py
--------------
+design_map.py:-
 Design map over production rate and pipeline length:
   * for every (rate, length): the cheapest diameter that satisfies all limits (or "none")
   * for every rate: the longest pipeline each diameter can reach, and the best diameter for reach
@@ -60,7 +59,7 @@ reach_ml, reach_sim = reach(ok_ml), reach(ok_sim)
 best_reach_D = np.where(reach_ml.max(axis=1) > 0, Darr[reach_ml.argmax(axis=1)], np.nan)
 best_reach = reach_ml.max(axis=1)
 
-# ------------------------------------------------------------------ tables
+# tables
 grid = pd.DataFrame({"Q_stbd": QQ[:, :, 0].ravel(), "L_km": LL[:, :, 0].ravel(),
                      "cheapest_D_in_ML": best_ml.ravel(), "cheapest_D_in_sim": best_sim.ravel(),
                      "n_feasible_diameters_ML": ok_ml.sum(axis=2).ravel()})
@@ -91,7 +90,7 @@ for q in (2000, 5000, 10000, 15000, 25000, 40000, 60000):
         cells.append(f"{f(best_ml[i, j])} / {f(best_sim[i, j])}".center(9))
     print(f"  {Q_GRID[i]:>10,.0f} | " + " | ".join(cells))
 
-# ------------------------------------------------------------------ chart 7
+# chart 7
 palette = plt.cm.viridis(np.linspace(0.05, 0.95, len(DESIGN_D)))
 cmap = ListedColormap(["#d9d9d9"] + list(palette))
 norm = BoundaryNorm(np.arange(-1.5, len(DESIGN_D) + 0.5, 1.0), cmap.N)
